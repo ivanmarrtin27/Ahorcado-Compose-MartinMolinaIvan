@@ -1,5 +1,6 @@
 package com.dam.ahorcado.ui.navigation
 
+// Rutas y nombres de los argumentos que se pasan entre pantallas
 object AhorcadoDestinations {
     const val HOME = "inicio"
     const val SETTINGS = "ajustes"

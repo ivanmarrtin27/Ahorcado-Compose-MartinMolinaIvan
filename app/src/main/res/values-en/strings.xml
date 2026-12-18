@@ -10,7 +10,6 @@
     <string name="home_difficulty_section">Difficulty</string>
     <string name="player_name_label">Player name</string>
     <string name="player_name_error">The name cannot be empty</string>
-    <string name="category_label">Category</string>
     <string name="difficulty_label">Difficulty</string>
     <string name="start_game">Start game</string>
     <string name="category_animals">Animals</string>

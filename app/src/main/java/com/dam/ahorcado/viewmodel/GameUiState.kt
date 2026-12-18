@@ -9,9 +9,7 @@ data class PlayedWord(
     val guessed: Boolean
 )
 
-/**
- * Data class that represents the game UI state
- */
+// Estado de la partida que ve la pantalla. Es inmutable: se cambia con copy()
 data class GameUiState(
     val playerName: String = "",
     val category: Category = Category.ANIMALES,

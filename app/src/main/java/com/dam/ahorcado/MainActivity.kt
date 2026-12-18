@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val settingsViewModel: SettingsViewModel = viewModel()
+            // El tema se aplica en vivo al cambiar el Switch de Ajustes
             val settingsUiState by settingsViewModel.uiState.collectAsState()
 
             AhorcadoTheme(darkTheme = settingsUiState.darkTheme) {

@@ -47,6 +47,7 @@ fun ResultScreen(
     onPlayAgain: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Mismo GameViewModel que Juego: de aquí sale el resumen de palabras
     val uiState by gameViewModel.uiState.collectAsState()
     ResultScreenContent(
         playerName = playerName,
@@ -128,6 +129,7 @@ fun ResultScreenContent(
         }
         Button(
             onClick = {
+                // Intent implícito para compartir la puntuación, como en Cupcake
                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, shareText)

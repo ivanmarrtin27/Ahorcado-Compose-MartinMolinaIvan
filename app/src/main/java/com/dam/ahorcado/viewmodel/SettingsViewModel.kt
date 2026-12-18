@@ -8,11 +8,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/**
- * ViewModel containing the settings data and methods to process the data
- */
+// ViewModel de Ajustes: tema, palabras por partida, pistas y categoría
 class SettingsViewModel : ViewModel() {
 
+    // La UI lee este StateFlow; solo el ViewModel lo modifica
     private val _uiState = MutableStateFlow(SettingsUiState())
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 

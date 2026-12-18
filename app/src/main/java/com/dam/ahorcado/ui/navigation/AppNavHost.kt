@@ -9,11 +9,13 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -43,6 +45,7 @@ import com.dam.ahorcado.viewmodel.SettingsViewModel
 @Composable
 fun AhorcadoApp(
     settingsViewModel: SettingsViewModel = viewModel(),
+    // Un solo GameViewModel para Juego y Resultado: así Resultado lee el resumen sin pasarlo por la ruta
     gameViewModel: GameViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
@@ -144,6 +147,7 @@ fun AppNavHost(
                 navArgument(AhorcadoDestinations.ARG_DIFFICULTY) { type = NavType.StringType }
             )
         ) { backStackEntry ->
+            // Argumentos de la ruta juego/{jugador}/{categoria}/{dificultad}
             val player = Uri.decode(
                 backStackEntry.arguments?.getString(AhorcadoDestinations.ARG_PLAYER).orEmpty()
             )
@@ -169,6 +173,7 @@ fun AppNavHost(
                 category = category,
                 difficulty = difficulty,
                 onGameFinished = { finishedPlayer, score ->
+                    // A Resultado van el jugador y la puntuación; el resumen sigue en el ViewModel
                     navController.navigate(
                         AhorcadoDestinations.resultRoute(
                             player = Uri.encode(finishedPlayer),
@@ -194,6 +199,7 @@ fun AppNavHost(
                 navArgument(AhorcadoDestinations.ARG_SCORE) { type = NavType.IntType }
             )
         ) { backStackEntry ->
+            // Argumentos de la ruta resultado/{jugador}/{puntuacion}
             val player = Uri.decode(
                 backStackEntry.arguments?.getString(AhorcadoDestinations.ARG_PLAYER).orEmpty()
             )
@@ -226,6 +232,9 @@ private fun AhorcadoTopAppBar(
     }
     TopAppBar(
         title = { Text(title) },
+        colors = TopAppBarDefaults.mediumTopAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer
+        ),
         modifier = modifier,
         navigationIcon = {
             if (canNavigateBack) {

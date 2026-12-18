@@ -16,25 +16,20 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/**
- * ViewModel containing the app data and methods to process the data
- */
+// ViewModel de la partida: lo comparten Juego y Resultado
 class GameViewModel : ViewModel() {
 
-    // Game UI state
+    // La pantalla recoge este StateFlow; al cambiar, Compose recompone
     private val _uiState = MutableStateFlow(GameUiState())
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
     var userLetter by mutableStateOf("")
         private set
 
-    // Set of words used in the game
+    // Palabras ya usadas en esta partida, para no repetir (como usedWords en Unscramble)
     private var usedWords: MutableSet<String> = mutableSetOf()
     private var currentWord: String = ""
 
-    /*
-     * Update the user's letter
-     */
     fun updateUserLetter(letter: String) {
         val sanitized = letter
             .filter { it.isLetter() }
@@ -46,10 +41,7 @@ class GameViewModel : ViewModel() {
         }
     }
 
-    /*
-     * Starts the game only if there is no match in progress with the same arguments.
-     * This keeps the current word, letters and score when the screen rotates.
-     */
+    // Si la partida ya está en curso, no se reinicia: el ViewModel sobrevive a la rotación
     fun ensureGameStarted(
         playerName: String,
         category: Category,
@@ -109,10 +101,7 @@ class GameViewModel : ViewModel() {
         )
     }
 
-    /*
-     * Checks if the user's letter is in the word.
-     * Increases the score accordingly.
-     */
+    // Comprueba la letra; si cambia el UiState, la pantalla de Juego se recompone
     fun checkUserLetter() {
         val letterText = userLetter.trim()
         if (letterText.isEmpty()) {
@@ -137,9 +126,6 @@ class GameViewModel : ViewModel() {
         applyLetter(letter, wrongGuesses)
     }
 
-    /*
-     * Reveals one remaining letter and subtracts one attempt.
-     */
     fun useHint() {
         val state = _uiState.value
         if (!state.hintsEnabled || state.showLostWordDialog || state.isGameOver) {
@@ -172,9 +158,6 @@ class GameViewModel : ViewModel() {
         )
     }
 
-    /*
-     * Re-initializes the game data to restart the game.
-     */
     fun resetGame() {
         usedWords.clear()
         userLetter = ""
@@ -191,6 +174,7 @@ class GameViewModel : ViewModel() {
 
         when {
             !masked.contains('_') -> {
+                // 20 puntos más 5 por cada intento que sobra
                 val gained = SCORE_INCREASE + (remainingAttempts * HINT_BONUS_PER_REMAINING_ATTEMPT)
                 finishCurrentWord(
                     guessed = true,
@@ -274,7 +258,7 @@ class GameViewModel : ViewModel() {
 
     private fun pickRandomWord(category: Category): String {
         val words = wordsFor(category)
-        // Continue picking up a new random word until you get one that hasn't been used before
+        // Elige otra palabra al azar si esta ya salió en la partida
         currentWord = words.random()
         return if (usedWords.contains(currentWord)) {
             pickRandomWord(category)
