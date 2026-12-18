@@ -1,20 +1,8 @@
 # El Ahorcado (Jetpack Compose)
 
-Proyecto de PMDM — aplicación completa del juego El Ahorcado con Jetpack Compose y Material 3.
+Proyecto de PMDM — El Ahorcado con Jetpack Compose y Material 3.
 
 Autor: Iván Martín Molina
-
-## Requisitos
-
-- Android Studio (Ladybug o superior recomendado)
-- JDK 17
-- Emulador o dispositivo con API 24+
-
-## Cómo abrir y ejecutar
-
-1. Abre la carpeta del proyecto en Android Studio (`File > Open`).
-2. Espera a que Gradle sincronice.
-3. Pulsa **Run** sobre un emulador o dispositivo.
 
 ## Funcionalidades
 
