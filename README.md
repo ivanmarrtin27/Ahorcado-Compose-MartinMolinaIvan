@@ -1,8 +1,6 @@
 # El Ahorcado (Jetpack Compose)
-
-Proyecto de PMDM — El Ahorcado con Jetpack Compose
-
 Autor: Iván Martín Molina
+Proyecto de PMDM — El Ahorcado con Jetpack Compose
 
 ## Funcionalidades
 
