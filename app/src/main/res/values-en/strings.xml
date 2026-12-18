@@ -45,6 +45,7 @@
     <string name="result_player">Player: %1$s</string>
     <string name="result_score">Final score: %1$d</string>
     <string name="result_summary">Word summary</string>
+    <string name="result_word_item">%1$d. %2$s</string>
     <string name="result_word_guessed">Guessed</string>
     <string name="result_word_missed">Not guessed</string>
     <string name="result_share">Share</string>

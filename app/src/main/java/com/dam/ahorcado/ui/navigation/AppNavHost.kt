@@ -3,13 +3,17 @@ package com.dam.ahorcado.ui.navigation
 import android.net.Uri
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -47,8 +51,21 @@ fun AhorcadoApp(
     val currentRoute = navBackStackEntry?.destination?.route
     val showBottomBar = currentRoute == AhorcadoDestinations.HOME ||
         currentRoute == AhorcadoDestinations.SETTINGS
+    val isGameScreen = currentRoute == AhorcadoDestinations.GAME
+    val canNavigateBack = navController.previousBackStackEntry != null &&
+        currentRoute != AhorcadoDestinations.HOME &&
+        currentRoute != AhorcadoDestinations.SETTINGS
 
     Scaffold(
+        topBar = {
+            if (!isGameScreen) {
+                AhorcadoTopAppBar(
+                    currentRoute = currentRoute,
+                    canNavigateBack = canNavigateBack,
+                    navigateUp = { navController.navigateUp() }
+                )
+            }
+        },
         bottomBar = {
             if (showBottomBar) {
                 AhorcadoBottomBar(
@@ -192,6 +209,35 @@ fun AppNavHost(
             )
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AhorcadoTopAppBar(
+    currentRoute: String?,
+    canNavigateBack: Boolean,
+    navigateUp: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val title = when (currentRoute) {
+        AhorcadoDestinations.SETTINGS -> stringResource(R.string.settings_title)
+        AhorcadoDestinations.RESULT -> stringResource(R.string.result_title)
+        else -> stringResource(R.string.home_title)
+    }
+    TopAppBar(
+        title = { Text(title) },
+        modifier = modifier,
+        navigationIcon = {
+            if (canNavigateBack) {
+                IconButton(onClick = navigateUp) {
+                    Icon(
+                        imageVector = Icons.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.back)
+                    )
+                }
+            }
+        }
+    )
 }
 
 @Composable

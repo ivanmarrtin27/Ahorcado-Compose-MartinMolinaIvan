@@ -1,5 +1,6 @@
 package com.dam.ahorcado.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -111,6 +112,9 @@ fun GameScreenContent(
     modifier: Modifier = Modifier
 ) {
     var showAbandonDialog by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = !showAbandonDialog) {
+        showAbandonDialog = true
+    }
     val remainingAttempts = uiState.remainingAttempts
     val targetProgress = if (uiState.maxAttempts == 0) {
         0f

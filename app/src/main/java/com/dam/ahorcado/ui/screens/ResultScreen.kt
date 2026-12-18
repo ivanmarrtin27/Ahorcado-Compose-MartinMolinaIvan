@@ -175,7 +175,11 @@ private fun PlayedWordItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "${index + 1}. ${playedWord.word.uppercase()}",
+                text = stringResource(
+                    R.string.result_word_item,
+                    index + 1,
+                    playedWord.word.uppercase()
+                ),
                 style = MaterialTheme.typography.titleMedium
             )
             Text(

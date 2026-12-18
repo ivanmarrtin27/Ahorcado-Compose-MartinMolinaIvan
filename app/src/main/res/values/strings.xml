@@ -45,6 +45,7 @@
     <string name="result_player">Jugador: %1$s</string>
     <string name="result_score">Puntuación final: %1$d</string>
     <string name="result_summary">Resumen de palabras</string>
+    <string name="result_word_item">%1$d. %2$s</string>
     <string name="result_word_guessed">Adivinada</string>
     <string name="result_word_missed">No adivinada</string>
     <string name="result_share">Compartir</string>
